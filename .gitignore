@@ -4,6 +4,9 @@
 !/.gitattributes
 !/README.md
 !/LICENSE
+!/dist/
+/dist/*
+!/dist/AI-Hexagon-v7.51.75.zip
 !/work/
 /work/*
 !/work/*.py

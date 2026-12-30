@@ -6,11 +6,15 @@
 
 ## 安装
 
-1. 在 [Releases](https://github.com/nancheng137548/ai-hexagon-extension/releases) 下载扩展 ZIP 并解压，找到含有 `manifest.json` 的 `KeFan` 文件夹。也可以通过 **Code → Download ZIP** 下载源码，解压后使用 [work/keFan](work/keFan)。
+**[下载 Chrome 扩展 v7.51.75（ZIP）](https://github.com/nancheng137548/ai-hexagon-extension/raw/refs/heads/main/dist/AI-Hexagon-v7.51.75.zip)** · [发行说明](https://github.com/nancheng137548/ai-hexagon-extension/releases)
+
+1. 解压扩展 ZIP，找到含有 `manifest.json` 的 `KeFan` 文件夹。也可以通过 **Code → Download ZIP** 下载源码，解压后使用 [work/keFan](work/keFan)。
 2. 打开 Chrome 120 或更高版本，在地址栏输入 `chrome://extensions/`，开启开发者模式，点击「加载已解压的扩展程序」，选择上一步找到的文件夹。
 3. 进入扩展选项，按需启用平台和配置自己的服务。首次使用建议先确认启动方式和自动操作选项。使用前请遵守课程与平台的相关规定。
 
 已安装旧版时，请先阅读[原位升级说明](work/keFan/使用说明.md#原位升级)。保留原来的加载目录，在原扩展上点「重新加载」，以便沿用本机设置。请避免同时启用原脚本和此扩展。
+
+上方扩展 ZIP 的 SHA-256 校验值为 `7b01e8fdc501bc69f72bb96eb59d070e9d5519ed5297ea2ad865f983d58dfff8`。GitHub 自动生成的源码压缩包包含测试和其他文件，校验值会不同。
 
 ## 功能与数据
 
