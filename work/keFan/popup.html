@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI六边形</title><link rel="stylesheet" href="ui.css"></head>
+<body class="pop">
+<header><img src="icons/48.png" width="33" height="33"><h1>AI六边形</h1><span id="site">当前标签页</span><button id="settings" class="gear" title="API 设置" aria-label="API 设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.6"/><circle cx="14" cy="17" r="2.6"/></svg></button></header>
+<main>
+<nav><button id="videoTab" class="sel">视频学习</button><button id="aiTab">AI 逐题答题</button></nav>
+<div id="quick" class="line" hidden><button class="link" id="overview">多标签任务中心</button><button class="link" id="hold">暂停本页自动操作</button></div>
+<div id="error" role="alert" hidden></div>
+<section id="unsupported" hidden><h2>等待课程页面</h2><p>请打开智慧树、雨课堂或学习通课程。刚加载扩展时，请先刷新已有的课程标签页。</p><p>AI六边形不会自行打开课程或开始播放。</p></section>
+<section id="video" hidden>
+<div class="hero">
+<div class="heroTitle"><span id="clockLabel">今日播放</span><i id="live">待开始</i></div>
+<div id="time">00:00</div><div id="total">累计 00:00</div><div class="track"><div id="bar"></div></div>
+</div>
+<div id="notice"></div>
+<div id="aliasWrap" hidden><label>本地课程别名<input id="alias" type="text" placeholder="同一门课请使用相同名称" maxlength="80"></label></div>
+<div id="picker" hidden><label for="chapter">从这里开始</label><select id="chapter"></select></div>
+<fieldset id="controls">
+<div class="grid"><label>定时停止（0 不限）<input type="number" id="minutes" min="0" max="480" value="0"></label>
+<label>播放速度<select id="speed"><option>0.75</option><option value="1" selected>1.0 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option><option value="1.75">1.75 ×</option><option value="2">2.0 ×</option></select></label></div>
+<div class="toggles"><label>自动连播<input type="checkbox" id="next" role="switch" checked></label><label>静音播放<input type="checkbox" id="muted" role="switch"></label></div>
+<div class="toggles"><label>跳过已完成<input type="checkbox" id="skipDone" role="switch" checked></label><label>视频页自动开始<input type="checkbox" id="videoAuto" role="switch"></label></div>
+<label class="finish" id="finishRow">到点后<select id="finish"><option value="close">关闭当前标签页</option><option value="pause">暂停并保留页面</option></select></label>
+</fieldset>
+<button id="primary" class="primary" disabled>正在读取页面…</button>
+<div class="line"><button class="link" id="showPanel">打开悬浮面板</button><button class="link" id="pin">记住本课时限</button><button id="reset" class="link">恢复平台预设</button></div>
+</section>
+<section id="ai" hidden>
+<div id="discussion" hidden>
+<h2>课程问答</h2>
+<div class="summary"><div><b id="myReplies">—</b>我的回答</div><div><b id="myAsks">—</b>我的提问</div><div><b id="skip">0</b>已去重</div><div><b id="draftNum">0</b>回答草稿</div></div>
+<button id="openIdeas" class="link" hidden>打开课程提问 ›</button>
+<small>工具栏只生成回答草稿。提问和回答在浮窗内分别启动。</small>
+<div class="line"><button class="link" id="library">查看本课草稿</button><button class="link" id="forget">清除本课草稿</button></div>
+<div id="saved" hidden></div>
+</div>
+<button class="link" id="taskSettings">修改任务默认设置 ›</button>
+<div class="line"><h2>本页题目</h2><button class="link" id="scan">重新识别</button></div>
+<p id="apiHint"></p>
+<textarea id="preview" placeholder="识别后可编辑，也可手动粘贴。每道题之间用单独一行 --- 分隔。"></textarea>
+<div class="line"><small id="amount"></small><button class="link" id="erase">清空记录</button></div>
+<button id="ask" class="primary">开始逐题答题</button>
+<div id="jobStatus" role="status"></div>
+<div id="results"></div>
+</section>
+</main>
+<script src="core.js"></script><script src="vault.js"></script><script src="popup.js"></script></body></html>

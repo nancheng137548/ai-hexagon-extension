@@ -1,0 +1,32 @@
+AI六边形 · Chrome 本地合并版 7.51.75
+
+原版 AI六边形 7.51.73
+作者 WNT
+原脚本标注 @license MIT
+https://scriptcat.org/zh-CN/script-show-page/4748
+
+本地修订使用和改编了原版的题型、提示词、判定函数、五个平台的题卡选择器、
+面板 DOM 构建器、样式、题号和 AI 对话组件，与现有的浏览器扩展模块共同运行。
+本版本不属于原作者发布的官方更新。
+
+MIT License
+
+Copyright (c) WNT
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

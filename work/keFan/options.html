@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI六边形 · 平台预设与 API</title><link rel="stylesheet" href="ui.css"></head>
+<body class="settings"><div class="settingsGrid"><main class="prefs">
+<header><img src="icons/48.png" width="36" height="36"><h1>平台预设</h1><button class="primary" id="savePreset" type="submit" form="preset">保存预设</button></header>
+<p id="feedback" role="status"></p>
+<div id="temporary" hidden><p id="temporaryInfo"></p><button id="preserve" type="button" class="primary">保留本次会话连接</button></div>
+<p>按平台分别设置视频、作业、考试和问答的启动方式。已打开的其他标签页保留各自配置。</p>
+<nav id="sites"><button data-site="zhs">智慧树</button><button data-site="ykt">雨课堂</button><button data-site="cx">学习通</button><button data-site="mooc">MOOC</button><button data-site="icve">职教云</button></nav>
+<button id="extraSite" hidden>启用扩展平台</button><small id="extraStatus"></small>
+<form id="preset">
+<div class="jump"><button type="button" data-jump="tasksHeading">答题设置</button><button type="button" data-jump="bankPane">第三方题库</button><button type="button" data-jump="monitor">任务中心</button><button type="button" data-jump="activity">运行日志</button></div>
+<h2>视频学习</h2>
+<div class="grid"><label>定时停止（0 不限）<input type="number" id="minutes" min="0" max="480" required></label>
+<label>播放速度<select id="speed"><option value="0.75">0.75 ×</option><option value="1">1.0 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option><option value="1.75">1.75 ×</option><option value="2">2.0 ×</option></select></label></div>
+<div class="toggles"><label>自动连播<input type="checkbox" id="next" role="switch"></label><label>静音播放<input type="checkbox" id="muted" role="switch"></label></div>
+<div class="toggles"><label>跳过已完成<input type="checkbox" id="skipDone" role="switch"></label><label>视频页自动开始<input type="checkbox" id="videoAuto" role="switch"></label></div>
+<div class="toggles" id="resumeRow"><label>讲解片段断点续播<input type="checkbox" id="resumeClips" role="switch"></label></div>
+<small>默认手动开始。开启后，进入已识别的课程视频页会尝试一次。手动停止或操作页面后，本页不会反复启动。</small>
+<label>到点后<select id="finish"><option value="close">关闭正在学习的标签页</option><option value="pause">暂停并保留页面</option></select></label>
+<label>视频中途弹题<select id="videoQuiz"><option value="pause">暂停计时，等我作答</option><option value="confirm">弹窗确认，再解答并填写</option><option value="auto">自动答题、填写并尝试提交</option></select></label>
+<small>只处理可确认的弹题，不随机选答案。弹窗关闭后继续播放，身份验证请手动处理。</small>
+<details class="extra"><summary>资料阅读与章节切换</summary>
+<div class="toggles"><label>文档 / PPT<input id="readDocs" type="checkbox" role="switch"></label><label>图书<input id="readBooks" type="checkbox" role="switch"></label>
+<label>自动开始阅读<input id="readerAuto" type="checkbox" role="switch"></label><label>末页进下一节<input id="chapterNext" type="checkbox" role="switch"></label></div>
+<div class="toggles"><label>同站资料链接<input type="checkbox" id="readLinks" role="switch"></label><label>验证时显示提示<input type="checkbox" id="notifyVerify" role="switch"></label></div>
+<label>前台每页停留秒数<input type="number" id="pageSeconds" min="3" max="600" required></label>
+<small>翻页需要可见页码和翻页按钮。链接需手动选择，限同站的明确资料链接。资料阅读不计入视频时长。</small></details>
+<h2 id="tasksHeading">任务启动方式</h2>
+<small>进入任务页面时自动展开浮窗。选择直接开始后，题目稳定且已连接 API 时会自动发起请求，可能产生费用。</small>
+<div class="grid">
+<label>作业与测验<select id="autoAnswer" data-mode><option value="false">弹窗后确认开始</option><option value="true">弹窗后直接开始</option></select></label>
+<label>考试<select id="examAuto" data-mode><option value="false">弹窗后确认开始</option><option value="true">弹窗后直接开始</option></select></label>
+</div>
+<div class="toggles"><label>作业自动填选择题<input id="workFill" type="checkbox" role="switch"></label><label>考试自动填选择题<input id="examFill" type="checkbox" role="switch"></label></div>
+<div class="toggles"><label>作业自动填主观题<input id="workText" type="checkbox" role="switch"></label><label>考试自动填主观题<input id="examText" type="checkbox" role="switch"></label></div>
+<small>仅限允许使用 AI 的任务。选择题只显示字母，主观题支持可编辑文本、富文本和多空。识别到禁用复制粘贴或 AI 的提示时暂停，未见提示也不代表获准。</small>
+<div class="grid"><label>作业及考试每批题数<input id="batch" type="number" min="1" max="50" required></label>
+<label>逐题间隔（秒）<input id="answerGap" type="number" min="0" max="60" required></label></div>
+<details class="extra"><summary>交卷、图片题和接口重试</summary>
+<div class="toggles"><label>自动提交作业<input type="checkbox" id="workSubmit" role="switch"></label><label>自动交卷<input type="checkbox" id="examSubmit" role="switch"></label></div>
+<small>只在任务浮窗启动、题组全部填入且通过页面复核后提交。请同时启用相应题型的自动填入。不保证答案正确。交卷通常不可撤销。</small>
+<div class="toggles"><label>单题填入后翻到下一题<input id="advanceQuestion" type="checkbox" role="switch"></label></div>
+<small>仅识别独立的“下一题”控件，不用“提交”代替翻页。分页试卷请自行确认交卷。</small>
+<label>提交和发布倒计时（秒）<input id="submitDelay" type="number" min="3" max="60" required></label>
+<div class="toggles"><label>允许图片识别<input type="checkbox" id="useVision" role="switch"></label><label>答不出就跳过<input type="checkbox" id="failSkip" role="switch"></label></div>
+<small>开启后仅把题内图片和文字发给所选的视觉模型，可能额外计费。跨域不可读或图片不完整时跳过。</small>
+<div class="grid"><label>AI 超时（秒）<input id="apiTimeout" type="number" min="5" max="120" required></label><label>失败重试（最多 2 次）<input id="retries" type="number" min="0" max="2" required></label>
+<label>附加随机间隔（秒）<input id="randomGap" type="number" min="0" max="30" required></label></div>
+<small>仅对连接异常、超时、限流和服务器错误重试，可能重复计费。提交和发布不重试。</small></details>
+<section id="qaDefaults"><h2>课程问答 · 回答</h2>
+<div class="grid"><label>打开问答时<select id="qaAuto" data-mode><option value="false">弹窗后确认开始</option><option value="true">弹窗后直接开始</option></select></label>
+<label>单次上限（0 跟随作业）<input id="qaBatch" type="number" min="0" max="50" required></label></div>
+<div class="grid"><label>间隔下限（秒）<input id="qaMin" type="number" min="0" max="120" required></label>
+<label>间隔上限（秒）<input id="qaMax" type="number" min="0" max="120" required></label></div>
+<div class="toggles"><label>自动发布回答<input id="qaPublish" type="checkbox" role="switch"></label></div>
+<small>启用后，浮窗启动的新回复将使用你的账号公开发布。仅处理身份可核对的问题。跳过已存草稿，网站未确认时停止。默认只生成草稿。</small>
+<h2>课程问答 · 提问</h2>
+<div class="grid"><label>进入问答首页时<select id="askAuto" data-mode><option value="false">弹窗后确认提问</option><option value="true">每日自动开始一次</option></select></label>
+<label>每批问题数<input type="number" id="askBatch" min="1" max="5" required></label>
+<label>每课每日发布上限<input type="number" id="askDaily" min="1" max="20" required></label>
+<label>逐条发布间隔（秒）<input type="number" id="askInterval" min="0" max="600" required></label></div>
+<div class="toggles"><label>自动发布提问<input id="askPublish" type="checkbox" role="switch"></label></div>
+<small>默认只生成提问草稿。启用后，新问题会用你的账号公开发布，每条共用上方的提交倒计时。只向所选 AI 发送课程名和你填写的主题。提问与回答分别设置，同时自动开启时先提问。网站审核后才可能计分。</small></section>
+<h2>答案来源</h2>
+<label>查询顺序<select id="sourceMode"><option value="ai">只用自己的 AI</option><option value="bankFirst">先查题库，未命中再调用 AI</option><option value="bankOnly">只查题库，不调用 AI 答题</option><option value="aiFirst">AI 优先，失败再查题库</option></select></label>
+<div class="toggles"><label>同课选择题缓存<input type="checkbox" id="reuseChoice" role="switch"></label></div>
+<small>缓存限本次浏览器会话。仅文字选择题查外部题库，问答回复始终使用 AI。第三方题库在右侧另行授权。</small>
+<label>默认连接<select id="apiSlot"><option value="api">通用 API</option><option value="api.zhs">智慧树 API</option><option value="api.ykt">雨课堂 API</option><option value="api.cx">学习通 API</option><option value="api.mooc">MOOC API</option><option value="api.icve">职教云 API</option></select></label>
+
+</form><small>同课共享今日时长，播放设置彼此独立。自动开始与自动连播可以分别设置。</small>
+</main><main class="prefs"><header><h1>连接自己的 API</h1></header>
+<p>适用于兼容 Chat Completions 的服务。启用直接开始后，AI六边形会将当前识别的题干与选项逐条发至所选服务，可能产生费用。交卷和公开发布默认关闭。视频学习无需 API。</p>
+<label>配置哪条连接<select id="connection"><option value="api">通用 API</option><option value="api.zhs">智慧树 API</option><option value="api.ykt">雨课堂 API</option><option value="api.cx">学习通 API</option><option value="api.mooc">MOOC API</option><option value="api.icve">职教云 API</option></select></label>
+<button type="button" id="importBackup">从六边形备份导入</button><input id="backupFile" type="file" accept=".zip,.json" hidden>
+<small>选 ScriptCat 导出的 ZIP 或六边形的 .storage.json。只读取接口、模型和密钥，核对地址后再授权保存。</small>
+<form id="form" autocomplete="off">
+<label>接口地址<input id="endpoint" type="url" placeholder="https://你的服务地址/v1/chat/completions" required></label>
+<small>填完整的 HTTPS 地址，或以 /v1 结尾的地址。只向你选择的域名请求权限。</small>
+<label>模型名称<input id="model" type="text" required placeholder="填写服务商提供的模型 ID" maxlength="150"></label>
+<label>API 密钥<input id="key" type="password" autocomplete="off" placeholder="保存在此浏览器中"></label>
+<div class="line"><button class="primary" type="submit">授权并保存</button><button type="button" id="delete">断开并清除</button></div></form>
+<p id="status" role="status"></p>
+<small>保存时不会发起模型请求。请使用你信任的服务，勿填写账户密码。密钥加密保存在当前浏览器的扩展存储中。重载或重启后可继续使用，卸载前请备份。</small>
+<section id="bankPane"><h2>第三方题库 · <span id="bankSite"></span></h2>
+<small>仅在左侧选择使用题库并授权后查询。对外发送选择题题干，N1 和自定义接口还接收选项。不回传答案、网址或整页内容。</small>
+<label>题库服务<select id="provider"><option value="">不连接</option><option value="icodef">iCodef · 公开接口</option><option value="n1t">N1 · 需要密钥</option><option value="custom">自定义 HTTPS 题库</option></select></label>
+<label id="bankURLBox" hidden>查询地址<input id="bankURL" type="url"></label><label id="bankKeyBox" hidden>题库密钥<input id="bankKey" type="password" autocomplete="off"></label>
+<div class="line"><button id="saveBank">保存题库连接</button><button id="testBank">用样例检查</button></div>
+<p id="bankStatus" role="status"></p><p id="usage" role="status"></p><button id="forgetCache">清除本平台选择题缓存</button><small>样例检查会查询 3 道常识题，可能扣除题库额度。密钥保存在本机，选择“不连接”并保存可清除。切换平台后需单独配置。</small></section>
+<section id="monitor"><h2>多标签任务中心</h2><small>只显示已连接的课程标签页，可分别定位或停止。</small><div id="liveTabs"></div><div class="line"><button id="refreshTabs">刷新任务列表</button><button id="pauseTabs" disabled>暂停已连接页</button></div><small id="tabNotice" role="status">暂停会中断当前操作，即使刷新页面也会保持暂停。各页可单独解除。</small></section>
+<section id="activity">
+<h2 id="activityTitle">运行日志</h2>
+<small>本机保留各平台合计最近 300 条，关闭标签页后仍可查看。当前只显示左侧所选平台。标签编号用于区分不同页面。</small>
+<div class="line"><button id="historyExport">导出日志</button><button id="historyClear">清空本平台</button></div>
+<div id="historyList" tabindex="0" aria-label="平台运行日志"></div>
+</section></main>
+</div><script src="core.js"></script><script src="vault.js"></script><script src="restore.js"></script><script src="options.js"></script><script src="tools.js"></script></body></html>

@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "AI六边形 · 学习助手",
+  "description": "六边形合并版。支持作业与问答、后台队列、课程片段续播、分课计时和多标签任务管理。",
+  "version": "7.51.75",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "AI六边形 · 当前标签页",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "optional_permissions": [
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sea.jpg",
+        "icons/48.png"
+      ],
+      "matches": [
+        "https://*.zhihuishu.com/*",
+        "https://*.yuketang.cn/*",
+        "https://*.chaoxing.com/*",
+        "https://*.xueyinonline.com/*",
+        "https://*.icourse163.org/*",
+        "https://*.icve.com.cn/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zhihuishu.com/*",
+        "https://*.yuketang.cn/*",
+        "https://*.chaoxing.com/*",
+        "https://*.xueyinonline.com/*"
+      ],
+      "js": [
+        "core.js",
+        "hexagon.js",
+        "timeline.js",
+        "dom.js",
+        "editors.js",
+        "questions.js",
+        "actions.js",
+        "reader.js",
+        "qa.js",
+        "learn.js",
+        "study.js",
+        "catalog.js",
+        "ask-panel.js",
+        "tasks.js",
+        "hexagon-panel.js",
+        "panel.js",
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://*.zhihuishu.com/*",
+        "https://*.yuketang.cn/*",
+        "https://*.chaoxing.com/*",
+        "https://*.xueyinonline.com/*"
+      ],
+      "js": [
+        "core.js",
+        "hexagon.js",
+        "timeline.js",
+        "dom.js",
+        "editors.js",
+        "questions.js",
+        "actions.js",
+        "reader.js",
+        "frame.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
